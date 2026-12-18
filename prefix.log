@@ -1,0 +1,8 @@
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 0 0 498247 -4996568
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 1 1 498213 -4996835
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 250000 12593 0 -4964847
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 499999 10372 0 -4978283
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 500000 10429 0 1476925
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 750000 8208 0 1464680
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 999999 5987 0 1451244
+Y count, Y failures, Z ones, prefix log ratio floor x1e6 1000000 5987 0 1452435

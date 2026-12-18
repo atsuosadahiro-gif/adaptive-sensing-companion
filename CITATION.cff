@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+title: "Verification software for Adaptive sensing and the purchase threshold under minimax regret"
+version: "1.0.0"
+license: CC-BY-4.0
+message: "Please cite the verification software and the associated article."
+authors:
+  - family-names: Sadahiro
+    given-names: Atsuo
+    orcid: https://orcid.org/0009-0007-0245-0426
+references:
+  - type: article
+    title: "Adaptive sensing and the purchase threshold under minimax regret"
+    authors:
+      - family-names: Sadahiro
+        given-names: Atsuo
+    year: 2026
+    url: https://hexagonmath.org/2612.04015v1

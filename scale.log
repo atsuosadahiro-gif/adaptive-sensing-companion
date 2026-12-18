@@ -1,0 +1,5 @@
+derivative upper 299283405205537/300000000000000
+mesh upper ceil x1e7 1704376
+uncontracted upper ceil x1e7 1682770
+contracted lower floor x1e7 1692860
+contracted majority gain above 0.20, so the price 0.10 witness works for all p

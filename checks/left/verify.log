@@ -1,0 +1,8 @@
+PASS small n, v<=17 and legacy correction
+time product lower x1e8 92500000
+time product lower x1e8 90743515
+PASS kernel and time comparison
+J lower x1e8 47542106
+Y ratio lower x1e8 111567359
+PASS signed comparison, 24 bins
+PASS DM17 threshold and DM24 interface

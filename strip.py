@@ -1,0 +1,52 @@
+"""Rational verification of the strip estimates. No numerical optimization."""
+from fractions import Fraction as Q
+from math import factorial
+assert __debug__
+def T(x,m):return sum(x**i/factorial(i) for i in range(m+1))
+def expupper(x,m=80):
+    return T(x,m)+x**(m+1)/factorial(m+1)/(1-x/(m+2))
+def I(x,a,m):return sum((-a)**j*x**(2*j+1)/((2*j+1)*factorial(j)) for j in range(m+1))
+def lo(x):return Q('.398941')*I(x,Q('.5'),9)
+def hi(x):return Q('.398944')*I(x,Q('.499999'),8)
+def sm(x):return lo(x)+x*Q('.398941')*T(-x*x/2,9)
+def sp(x):return hi(x)+x*Q('.398944')*T(-Q('.499999')*x*x,8)
+p,q=Q('.85715'),Q('.8671')
+assert 2*p*sp(Q(1))<1-Q(1,2000001)
+assert Q('.5')-p*lo(Q(1))<Q('.20742')
+assert Q('.5')-p*sm(Q(1))<Q('.00002')
+assert q*sm(Q('.9735'))>Q('.5')>Q('.88')*sp(Q('.94'))
+assert Q('.9735')*(Q('.5')-q*hi(Q('.9735')))>Q('.20409')+Q('.00000016')
+assert Q('.938')*lo(Q('.938'))>Q('.30')
+assert p*Q('.398941')*T(-Q('.5'),9)>Q('.205')
+x=Q('.936')
+assert Q('.88')*Q('.398944')*T(-Q('.499999')*x*x,8)*(2-Q('.999998')*x*x)<Q('.26')
+assert expupper(Q('13.8'))<10**6<T(Q('13.82'),80)
+assert Q('.5')/T(Q(6),20)<Q('.00125')
+assert 1-Q('.94')**2<Q('.3412')**2
+assert Q('9.91')/10**6<Q('.00315')**2
+assert Q('.13')*(Q('.3412')+2*Q('.00315'))**2+Q('.00004')<Q('.016')
+assert Q('.016')*Q('9.91')+Q('.00125')<Q('.16')
+assert Q('.205')*Q('.00125')**2/2>Q('.00000016')
+print('PASS angular witness and cutoff prices')
+d=Q('.976')
+assert d**4/(2*(1-d*d))<Q('9.6')
+assert Q('.002')/(1-d*d)<Q('.043')
+assert Q('.002')/Q('.937')<Q('.043')
+assert expupper(Q('.0215'))/24<1/Q(23)
+assert Q('9.6')/(1-Q('9.6')/10**6)<Q('9.61')
+assert 8*Q('9.61')<Q('8.77')**2
+assert Q('9.61')+Q('8.77')/2+Q('.043')*8*Q('9.61')/46<Q('14.1')
+assert Q('.469')/expupper(Q('14.1'))>Q('.00000016')
+print('PASS adaptive leaf overlap')
+L=Q('13.8')
+assert Q('.625')/(1-Q('.625')*Q('13.82')/10**6)<Q('.626')
+assert Q('2.5')*Q('13.82')/1000<Q('.043')
+assert 2*Q('.626')/L<Q('.302')**2
+assert Q('.626')+Q('.302')+Q('.043')*8*Q('.626')/46<Q('.94')
+assert Q('.469')>Q('.008')*6+Q('.00125') and Q('.469')*Q('.06')>Q('.008')
+assert Q('13.82')*Q('.00225')<Q('.035')
+assert 2*Q('.00315')*Q('3.72')<Q('.024') and Q('3.72')**2>Q('13.82')
+assert Q('.933')**2>Q('.87')
+assert (1+6/L)/2<Q('.718')
+assert Q('.13')*(Q('.933')+Q('.024'))**2*Q('.718')+Q('.000005')+Q('.00125')<Q('.1')
+print('PASS uniform 0.1/n and 1/(3n) bounds')

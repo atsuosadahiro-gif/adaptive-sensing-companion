@@ -1,0 +1,4 @@
+mesh upper x1e7 9923190
+stop including V upper x1e7 9989252
+v start, cells, floor(last a) 23 145 805
+minima (floor x1e7, zero-based cell) [(10014941, 144), (10398704, 144), (10755218, 0), (10586165, 0), (10431506, 0), (11680425, 0), (10398891, 0)]

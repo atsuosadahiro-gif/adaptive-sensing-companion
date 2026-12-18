@@ -1,0 +1,3 @@
+PASS n=1,2 1212
+PASS n=3..16 252
+3-reading optimal gain difference floor x 1e9 24947
